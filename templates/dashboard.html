@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Welcome to your Dashboard, {{ username }} !</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('user_authen_api.logout') }}">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <div class="flex-container">
+            <div class="flex-item">
+                <form action="{{ url_for('recipe_mgmt_api.show_all_recipes') }}" method="GET">
+                    <button>Show All Recipes</button>
+                </form>
+                <form action="{{ url_for('recipe_mgmt_api.add_recipe') }}" method="GET">
+                    <button type="submit">Add a Recipe</button>
+                </form>
+                <form action="{{ url_for('recipe_mgmt_api.search_recipe') }}" method="GET">
+                    <input type="number" name="recipe_id" placeholder="Enter Recipe ID" required>
+                    <button type="submit">Search Recipe</button>
+                </form>
+                <form action="{{ url_for('recipe_mgmt_api.update_recipe') }}" method="GET">
+                    <input type="number" name="recipe_id" placeholder="Enter Recipe ID" required>
+                    <button type="submit">Update Recipe</button>
+                </form>
+                <form action="{{ url_for('recipe_mgmt_api.delete_recipe') }}" method="GET">
+                    <input type="number" name="recipe_id" placeholder="Enter Recipe ID" required>
+                    <button type="submit">Delete Recipe</button>
+                    {% if delete_error_msg %}
+                        <p style="color: red; font-weight: bold;">{{ delete_error_msg }}</p>
+                    {% endif %}
+                    {% if delete_success_msg %}
+                        <p style="color: green; font-weight: bold;">{{ delete_success_msg }}</p>
+                    {% endif %}
+                </form>
+            </div>
+
+            <div class="flex-item">
+                {% if recipe_list %}
+                    <h2>My Recipes</h2>
+                    {% for recipe in recipe_list %}
+                    <div class="recipe_card">
+                        <h2>{{ recipe.name }}</h2>
+                        <p><strong>Category:</Strong> {{ recipe.category }}</p>
+                        <p><strong>Ingredients:</strong> {{ recipe.ingredients }}</p>
+                        <p><strong>Preparation Time:</strong> {{ recipe['preparation time'] }}</p>
+                        <p><strong>Instruction:</strong> {{recipe.instructions }}</p>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- {% if token %}
+            <p>Your authentication token: <code>{{ token }}</code></p>
+        {% else %}
+            <p>You are not logged in. Please log in first.</p>
+        {% endif %} -->
+    </main>
+    <footer>
+        <p>&copy; 2025 Recipe Explorer</p>
+    </footer>
+</body>
+</html>

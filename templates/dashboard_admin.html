@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Welcome to your Dashboard, Admin {{ username }} !</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('user_authen_api.logout') }}">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <form action="{{ url_for('recipe_mgmt_api.show_all_recipes') }}" method="GET">
+            <button>Show All Recipes</button>
+        </form>
+        <form action="{{ url_for('recipe_mgmt_api.show_all_categories') }}" method="GET">
+            <button>Show All Categories</button>
+        </form>
+        <form action="{{ url_for('recipe_mgmt_api.add_category') }}" method="GET">
+            <button>Add a Category</button>
+        </form>
+        <form action="{{ url_for('recipe_mgmt_api.delete_category') }}" method="GET">
+            <input type="number" name="category_id" placeholder="Enter Recipe ID" required>
+            <button type="submit">Delete Category</button>
+        </form>
+
+        {% if cat_add_msg %}
+            <h2>{{ cat_add_msg }}</h2>
+            <form action="{{ url_for('recipe_mgmt_api.add_category') }}" method="POST">
+                <input type="text" name="category_name" placeholder="Enter a Category" required>
+                <button type="submit">Add</button>
+            </form>
+        {% endif %}
+        {% if cat_add_success_msg %}
+            <p style="color: green; font-weight: bold;">{{ cat_add_success_msg }}</p>
+        {% endif %}
+
+        {% if category_list %}
+            <h2>Categories</h2>
+            <div class="recipe_card">
+            {% for category in category_list %}
+                <!-- <p><a href="{{ url_for('recipe_mgmt_api.filter_by_category', category_name=category.name) }}" style="text-decoration:none;">{{ category.name }}</a></p> -->
+                <p>
+                    <a href="{{ url_for('recipe_mgmt_api.filter_by_category', category_name=category.name) }}" 
+                       style="text-decoration:none; color:rgba(255, 111, 97, 0.9); font-size:16px; font-weight:bold; padding:5px 10px; border-radius:4px; transition:all 0.3s ease;" 
+                       onmouseover="this.style.color='#2980b9'; this.style.backgroundColor='#ecf0f1'; this.style.textDecoration='underline';" 
+                       onmouseout="this.style.color='#3498db'; this.style.backgroundColor=''; this.style.textDecoration='none';">
+                       {{ category.name }}
+                    </a>
+                </p>
+            {% endfor %}
+            </div>
+        {% endif %}
+
+    </main>
+    <footer>
+        <p>&copy; 2025 Recipe Explorer</p>
+    </footer>
+</body>
+</html>

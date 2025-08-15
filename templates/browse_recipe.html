@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Recipes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1><a href="{{ url_for('recipe_mgmt_api.browse_recipes') }}" style="text-decoration:none;">Browse Recipes</a></h1>
+        </nav>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('recipe_mgmt_api.add_recipe') }}">Add Recipe</a>
+            <a href="{{ url_for('user_authen_api.dashboard') }}">Dashboard</a>
+        </nav>
+    </header>
+    <main>
+        <form method="GET" action="{{ url_for('recipe_mgmt_api.search_recipe') }}">
+            <input type="number" name="recipe_id" placeholder="Enter Recipe ID" required>
+            <button type="submit">Search</button>
+        </form>
+        <form method="GET" action="{{ url_for('recipe_mgmt_api.show_all_recipes') }}">
+            <button>Show All Recipes</button>
+        </form>
+        {% if not_found_message %}
+        <p style="color: red; font-weight: bold;">{{ not_found_message }}</p>
+        {% endif %}
+        {% if no_recipes_message %}
+        <p style="color: red; font-weight: bold;">{{ no_recipes_message }}</p>
+        {% endif %}
+
+        <!-- If the recipe exists, show the details -->
+        {% if recipe_detail %}
+        <div class="recipe_card">
+            <h2>{{ recipe_detail.name }}</h2>
+            <p><strong>Category:</strong> {{ recipe_detail.category }}</p>
+            <p><strong>Ingredients:</strong> {{ recipe_detail.ingredients }}</p>
+            <p><strong>Preparation Time:</strong> {{ recipe_detail['preparation time'] }}</p>
+            <p><strong>Instruction:</strong> {{recipe_detail.instructions }}</p>
+            <!-- If the rating exists, show the rating, else ask the user to rate -->
+            {% if rating %}
+            <form action="{{ url_for('recipe_mgmt_api.update_rating') }}" method="POST">
+                <p style="color: green; font-weight: bold;">I Rated this Recipe {{ rating.rating }}</p>
+                <input type="hidden" name="recipe_id" value="{{ recipe_detail.id }}">
+                <input type="hidden" name="rating_id" value="{{ rating.id }}">
+                <input type="number" name="rating" placeholder="Enter 1~5 Rating" required>
+                <button type="submit">Update</button>
+            </form>
+            <form action="{{ url_for('recipe_mgmt_api.delete_rating') }}" method="POST">
+                <input type="hidden" name="rating_id" value="{{ rating.id }}">
+                <button type="submit">Delete My Rating</button>
+            </form>
+            {% else %}
+            <form action="{{ url_for('recipe_mgmt_api.add_rating') }}" method="POST">
+                <input type="hidden" name="recipe_id" value="{{ recipe_detail.id }}">
+                <input type="number" name="rating" placeholder="Enter 1~5 Rating" required>
+                <button type="submit">Rate</button>
+            </form>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- If recipe_list exists, show here -->
+        {% if recipe_list %}
+            <h2>All Recipes</h2>
+                {% for recipe in recipe_list %}
+                <div class="recipe_card">
+                    <h3>{{ recipe.name }}</h3>
+                    <p><strong>Category:</strong> {{ recipe.category }}</p>
+                    <p><strong>Ingredients:</strong> {{ recipe.ingredients }}</p>
+                    <p><strong>Preparation Time:</strong> {{ recipe['preparation time'] }}</p>
+                    <p><strong>Instruction:</strong> {{ recipe.instructions }}</p>
+                </div>
+                {% endfor %}
+        {% endif %}
+ 
+    </main>
+    <footer>
+        <p>&copy; 2025 Recipe Explorer</p>
+    </footer>
+</body>
+</html>

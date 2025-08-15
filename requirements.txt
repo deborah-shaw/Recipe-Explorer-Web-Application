@@ -1,0 +1,9 @@
+flask
+Flask-SQLAlchemy
+mysqlclient
+python-dotenv
+pymysql
+flask-bcrypt
+PyJWT
+requests
+

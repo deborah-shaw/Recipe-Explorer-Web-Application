@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Explorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1><a href="{{ url_for('index') }}" style="text-decoration:none;">Welcome to Recipe Explorer</a></h1>
+        </nav>
+        <nav>
+			<a href="{{ url_for('user_authen_api.login') }}">Login</a>
+			<a href="{{ url_for('user_authen_api.signup') }}">Sign Up</a>
+            <a href="{{ url_for('user_authen_api.dashboard') }}">Dashboard</a>
+        </nav>        
+    </header>
+    <main>
+        <h2>Explore, Save, and Rate Your Favorite Recipes</h2>
+        <p>Sign up or log in to start exploring recipes tailored just for you.</p>
+
+        <div class="flex-container">
+
+            <div class="flex-item">
+            {% if quick_recipes %}
+                <h2>3 Quick Recipes</h2>
+                {% for recipe in quick_recipes %}
+                <div class="recipe_card">
+                    <h2>{{ recipe.name }}</h2>
+                    <p><strong>Preparation Time:</strong> {{ recipe.prep_time }} </p>
+                    <p><strong>Category:</strong> {{ recipe.category }}</p>
+                    <p><strong>Ingredients:</strong> {{ recipe.ingredients }}</p>
+                    <p><strong>Instructions:</strong> {{ recipe.instructions }}</p>
+                    <p><strong>Average Rating:</strong> {{ recipe.average_rating }}</p>
+                </div>
+                {% endfor %}
+            {% endif %}
+            </div>
+            
+            <div class="flex-item">
+            {% if top_recipes %}
+                <h2>Top 3 Recipes</h2>
+                {% for recipe in top_recipes %}
+                <div class="recipe_card">
+                    <h2>{{ recipe.name }}</h2>
+                    <p><strong>Average Rating:</strong> {{ recipe.average_rating }}</p>
+                    <p><strong>Category:</Strong> {{ recipe.category }}</p>
+                    <p><strong>Ingredients:</strong> {{ recipe.ingredients }}</p>
+                    <p><strong>Instruction:</strong> {{ recipe.instructions }}</p>
+                    <p><strong>Preparation Time:</strong> {{ recipe.prep_time }}</p>
+                </div>
+                {% endfor %}
+            {% endif %}
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2025 Recipe Explorer</p>
+    </footer>
+</body>
+</html>

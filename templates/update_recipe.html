@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Recipe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1><a href="{{ url_for('recipe_mgmt_api.update_recipe') }}" style="text-decoration:none;">Update a Recipe</a></h1>
+        </nav>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('recipe_mgmt_api.browse_recipes') }}">Browse Recipes</a>
+            <a href="{{ url_for('user_authen_api.dashboard') }}">Dashboard</a>
+        </nav>
+    </header>
+    <main>
+        {% if recipe_updated_message %}
+            <p style="color: green; font-weight: bold;">{{ recipe_updated_message }}</p>
+        {% endif %}
+        <form action="{{ url_for('recipe_mgmt_api.update_recipe') }}" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="_method" value="PUT">
+            <input type="hidden" name="recipe_id" value="{{ recipe.id  }}">
+
+            <label for="name">Recipe Name:</label>
+            <input type="text" id="name" name="name" value="{{ recipe.name }}" required>
+            
+            <label for="category">Category:</label>
+            <input type="text" id="category" name="category" value="{{ recipe.category.name }}" required>
+            
+            <label for="prep_time">Preparation Time:</label>
+            <input type="number" id="prep_time" name="prep_time" value="{{ recipe.prep_time }}" required>
+
+            <label for="ingredients">Ingredients:</label>
+            <textarea id="ingredients" name="ingredients" rows="5" required>{{ recipe.ingredients }}</textarea>
+            
+            <label for="instructions">Instructions:</label>
+            <textarea id="instructions" name="instructions" rows="5" required>{{ recipe.instructions }}</textarea>
+
+            <label for="ingredients">My Rating:</label>
+            <input type="number" id="rating" name="rating" value="{{ rating }}" min="0" max="5" step="1" required>
+            
+            <label for="image">Upload Image:</label>
+            <input type="file" id="image" name="image" accept="image/*">
+            
+            <button type="submit">Update Recipe</button>
+        </form>
+    </main>
+    <footer>
+        <p>&copy; 2025 Recipe Explorer</p>
+    </footer>
+</body>
+</html>
